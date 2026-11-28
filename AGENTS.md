@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep concert facts in `src/data/concerts.ts` and render optional details and admission in both the home feature and calendar, so a concert has consistent information across views.
+- Use the concert's `poster` flag to display its image at its natural aspect ratio, so full event posters remain legible without cropping.

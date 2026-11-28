@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays, Clock, MapPin, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 
 import rehearsal from "@/assets/rehearsal.jpg";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
@@ -19,6 +19,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: site.shortDescription },
       { property: "og:title", content: `${site.fullName} — ${site.tagline}` },
       { property: "og:description", content: site.shortDescription },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -117,19 +119,19 @@ function HomePage() {
             <p className="text-xs font-extrabold uppercase tracking-wide text-gold">
               Il prossimo concerto
             </p>
-            <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-              <div>
+            <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+              <div className="min-w-0">
                 <h2 className="font-[family-name:var(--font-display)] text-3xl leading-tight sm:text-4xl md:text-5xl">
                   {next.title}
                 </h2>
-                <ul className="mt-7 grid gap-4 sm:grid-cols-3">
+                <ul className="mt-7 grid gap-5 sm:grid-cols-2">
                   <li className="flex items-start gap-3">
                     <CalendarDays className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
                     <span>
                       <span className="block text-xs uppercase tracking-wider text-ink-foreground/60">
                         Data
                       </span>
-                      {formatConcertDate(next.date)}
+                      Domenica {formatConcertDate(next.date)}
                     </span>
                   </li>
                   {next.time ? (
@@ -143,7 +145,7 @@ function HomePage() {
                       </span>
                     </li>
                   ) : null}
-                  <li className="flex items-start gap-3">
+                  <li className="flex items-start gap-3 sm:col-span-2">
                     <MapPin className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
                     <span>
                       <span className="block text-xs uppercase tracking-wider text-ink-foreground/60">
@@ -156,12 +158,17 @@ function HomePage() {
                 <p className="mt-7 max-w-2xl leading-relaxed text-ink-foreground/80">
                   {next.description}
                 </p>
-                {next.guests?.length ? (
-                  <p className="mt-5 flex items-center gap-2 text-sm text-ink-foreground/70">
-                    <Users className="size-4 text-gold" aria-hidden="true" />
-                    Insieme a: {next.guests.join(", ")}
-                  </p>
+                {next.details?.length ? (
+                  <dl className="mt-7 space-y-4 border-t border-ink-foreground/20 pt-6">
+                    {next.details.map((detail) => (
+                      <div key={detail.label}>
+                        <dt className="text-xs font-extrabold uppercase text-gold">{detail.label}</dt>
+                        <dd className="mt-1 leading-relaxed text-ink-foreground/85">{detail.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 ) : null}
+                {next.admission ? <p className="mt-6 font-bold text-gold">{next.admission}</p> : null}
                 <Link
                   to="/dove-siamo-e-prossimi-concerti"
                   className="mt-9 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-base font-bold text-gold-foreground transition-colors hover:bg-gold/90"
@@ -175,9 +182,9 @@ function HomePage() {
                   src={next.image}
                   alt={next.imageAlt ?? next.title}
                   loading="lazy"
-                  width={1280}
-                  height={960}
-                  className="aspect-[4/3] w-full rounded-xl object-cover"
+                  width={768}
+                  height={1141}
+                  className={next.poster ? "mx-auto h-auto w-full max-w-lg rounded-lg object-contain" : "aspect-[4/3] w-full rounded-xl object-cover"}
                 />
               ) : null}
             </div>

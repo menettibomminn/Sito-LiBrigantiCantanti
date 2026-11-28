@@ -75,6 +75,16 @@ export function EventRow({ concert }: { concert: Concert }) {
           </li>
         </ul>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{concert.description}</p>
+        {concert.details?.length ? (
+          <dl className="mt-4 space-y-2 text-sm text-muted-foreground">
+            {concert.details.map((detail) => (
+              <div key={detail.label}>
+                <dt className="font-extrabold">{detail.label}</dt>
+                <dd>{detail.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         {(concert.guests?.length || concert.conductors?.length) && (
           <dl className="mt-4 space-y-1.5 border-t-2 border-dashed border-border pt-4 text-xs text-muted-foreground">
             {concert.guests?.length ? (
@@ -92,7 +102,7 @@ export function EventRow({ concert }: { concert: Concert }) {
           </dl>
         )}
         <p className="mt-5 inline-block rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-gold-foreground">
-          Vi aspettiamo! Ingresso libero
+          Vi aspettiamo! {concert.admission ?? "Ingresso libero"}
         </p>
       </div>
     </article>
