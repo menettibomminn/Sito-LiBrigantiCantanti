@@ -39,7 +39,7 @@ export const upcomingConcerts: Concert[] = [
     city: "Valsamoggia (BO)",
     description:
       "A seguire momento conviviale per scambiarci gli auguri. Con il patrocinio del Comune di Valsamoggia.",
-    admission: "Ingresso ad offerta libera",
+    admission: "INGRESSO AD OFFERTA LIBERA",
     details: [
       { label: "Coro", value: "Li Briganti Cantanti di Savigno e Zocca" },
       { label: "Ensemble", value: "“Far Bottega” di Sasso Marconi" },
