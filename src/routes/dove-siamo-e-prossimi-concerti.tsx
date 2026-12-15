@@ -19,6 +19,8 @@ export const Route = createFileRoute("/dove-siamo-e-prossimi-concerti")({
       { name: "description", content: description },
       { property: "og:title", content: `Dove siamo e prossimi concerti — ${site.fullName}` },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/dove-siamo-e-prossimi-concerti" },
     ],
     links: [{ rel: "canonical", href: "/dove-siamo-e-prossimi-concerti" }],

@@ -3,3 +3,4 @@
 - [x] Spostare il concerto di Santa Lucia nei concerti passati.
 - [x] Inserire il concerto di Zocca del 19 dicembre con locandina intera e sole informazioni presenti.
 - [x] Verificare home, archivio e calendario su computer e telefono e salvare le modifiche.
+- [x] Aggiornare il calendario con locandina intera e dettagli a sinistra, rimuovere gli appuntamenti segnaposto e verificare la pagina.

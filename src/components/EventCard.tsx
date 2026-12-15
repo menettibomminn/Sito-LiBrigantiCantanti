@@ -78,7 +78,8 @@ export function EventCard({ concert }: { concert: Concert }) {
 export function EventRow({ concert }: { concert: Concert }) {
   const { day, month, year } = concertDateParts(concert.date);
   return (
-    <article className="flex flex-col gap-5 rounded-xl border-2 border-border bg-card p-5 transition-colors hover:border-gold sm:flex-row sm:gap-7 sm:p-6">
+    <article className={concert.poster && concert.image ? "grid gap-8 rounded-xl border-2 border-border bg-card p-5 transition-colors hover:border-gold sm:p-6 lg:grid-cols-[1.2fr_1fr] lg:items-start" : "rounded-xl border-2 border-border bg-card p-5 transition-colors hover:border-gold sm:p-6"}>
+      <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
       <div className="flex shrink-0 items-center gap-3 rounded-xl bg-forest px-4 py-3 text-forest-foreground sm:w-28 sm:flex-col sm:justify-center sm:gap-0 sm:py-5">
         <span className="font-[family-name:var(--font-display)] text-4xl font-extrabold leading-none sm:text-5xl">
           {day}
@@ -133,6 +134,15 @@ export function EventRow({ concert }: { concert: Concert }) {
           Vi aspettiamo!{concert.admission ? ` ${concert.admission}` : ""}
         </p>
       </div>
+      </div>
+      {concert.poster && concert.image ? (
+        <img
+          src={concert.image}
+          alt={concert.imageAlt ?? concert.title}
+          loading="lazy"
+          className="mx-auto h-auto w-full max-w-lg rounded-lg object-contain"
+        />
+      ) : null}
     </article>
   );
 }

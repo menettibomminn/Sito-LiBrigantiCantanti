@@ -50,31 +50,6 @@ export const upcomingConcerts: Concert[] = [
     imageAlt: "Locandina del concerto Auguri di Natale, sabato 19 dicembre 2026 alle ore 16:00, Sala del Consiglio di Zocca",
     poster: true,
   },
-  {
-    id: "2026-10-03-serata-zocca",
-    date: "2026-10-03",
-    time: "20.45",
-    title: "Serata di canti popolari",
-    venue: "Teatro comunale",
-    city: "Zocca (MO)",
-    description:
-      "Una serata dedicata ai canti della tradizione contadina e alpina, con brevi introduzioni ai brani.",
-    guests: ["Coro ospite — da definire"],
-    image: concertSquare,
-    imageAlt: "Concerto serale nella piazza di un borgo appenninico",
-  },
-  {
-    id: "2026-11-21-concerto-santa-cecilia",
-    date: "2026-11-21",
-    time: "21.00",
-    title: "Concerto di Santa Cecilia",
-    venue: "Pieve romanica",
-    city: "Appennino bolognese",
-    description:
-      "Il tradizionale appuntamento dedicato alla patrona della musica, con repertorio sacro e polifonia antica.",
-    image: heroChoir,
-    imageAlt: "Coro che canta in una pieve romanica",
-  },
 ];
 
 export const pastConcerts: Concert[] = [

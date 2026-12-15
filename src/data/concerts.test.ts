@@ -12,6 +12,10 @@ const next = upcomingConcerts[0];
 const santaLucia = pastConcerts.find((concert) => concert.id === "2026-12-13-santa-lucia");
 
 describe("Concerto Auguri di Natale dalla locandina", () => {
+  test("il calendario contiene soltanto il prossimo concerto confermato", () => {
+    expect(upcomingConcerts.map((concert) => concert.id)).toEqual(["2026-12-19-auguri-natale-zocca"]);
+  });
+
   test("si tiene sabato 19 dicembre 2026", () => {
     expect(next?.date).toBe("2026-12-19");
     expect(formatConcertDateWithWeekday(next?.date ?? "")).toBe("Sabato 19 dicembre 2026");
