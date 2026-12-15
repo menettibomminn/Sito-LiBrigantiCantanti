@@ -7,21 +7,28 @@ export function EventCard({ concert }: { concert: Concert }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border-2 border-border bg-card transition-all hover:-translate-y-0.5 hover:border-gold">
       {concert.image ? (
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className={concert.poster ? "relative bg-secondary" : "relative aspect-[4/3] overflow-hidden"}>
           <img
             src={concert.image}
             alt={concert.imageAlt ?? concert.title}
             loading="lazy"
             width={1280}
             height={960}
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className={concert.poster ? "h-auto w-full object-contain" : "size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"}
           />
-          <p className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-gold-foreground">
-            {formatConcertDate(concert.date)}
-          </p>
+          {concert.poster ? null : (
+            <p className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-gold-foreground">
+              {formatConcertDate(concert.date)}
+            </p>
+          )}
         </div>
       ) : null}
       <div className="flex flex-1 flex-col p-5">
+        {concert.poster ? (
+          <p className="mb-3 self-start rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-gold-foreground">
+            {formatConcertDate(concert.date)}
+          </p>
+        ) : null}
         <h3 className="font-[family-name:var(--font-display)] text-xl leading-snug text-foreground">
           {concert.title}
         </h3>
@@ -31,7 +38,28 @@ export function EventCard({ concert }: { concert: Concert }) {
             {concert.venue} — {concert.city}
           </span>
         </p>
+        {concert.time ? (
+          <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-foreground/75">
+            <Clock className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            ore {concert.time}
+          </p>
+        ) : null}
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{concert.description}</p>
+        {concert.details?.length ? (
+          <dl className="mt-4 space-y-2 border-t-2 border-dashed border-border pt-4 text-xs text-muted-foreground">
+            {concert.details.map((detail) => (
+              <div key={detail.label}>
+                <dt className="font-extrabold">{detail.label}</dt>
+                <dd className="mt-0.5 leading-relaxed">{detail.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {concert.admission ? (
+          <p className="mt-4 self-start rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-gold-foreground">
+            {concert.admission}
+          </p>
+        ) : null}
         {concert.guests?.length ? (
           <p className="mt-4 flex items-start gap-2 border-t-2 border-dashed border-border pt-4 text-xs text-muted-foreground">
             <Users className="mt-0.5 size-3.5 shrink-0 text-forest" aria-hidden="true" />
@@ -102,7 +130,7 @@ export function EventRow({ concert }: { concert: Concert }) {
           </dl>
         )}
         <p className="mt-5 inline-block rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-gold-foreground">
-          Vi aspettiamo! {concert.admission ?? "Ingresso libero"}
+          Vi aspettiamo!{concert.admission ? ` ${concert.admission}` : ""}
         </p>
       </div>
     </article>

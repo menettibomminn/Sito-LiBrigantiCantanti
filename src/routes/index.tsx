@@ -1,13 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 
-import rehearsal from "@/assets/rehearsal.jpg";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { SectionHeading } from "@/components/SectionHeading";
 import { EventCard } from "@/components/EventCard";
 import { NewsCard } from "@/components/NewsCard";
 import { CtaSection } from "@/components/CtaSection";
-import { formatConcertDate, pastConcerts, upcomingConcerts } from "@/data/concerts";
+import { formatConcertDateWithWeekday, pastConcerts, upcomingConcerts } from "@/data/concerts";
 import { photos } from "@/data/gallery";
 import { news } from "@/data/news";
 import { site } from "@/data/site";
@@ -70,7 +69,7 @@ function HomePage() {
 
       {/* INTRODUZIONE */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
           <div>
             <SectionHeading
               eyebrow="Chi siamo"
@@ -90,25 +89,6 @@ function HomePage() {
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <figure className="relative">
-            <div className="relative">
-              <img
-                src={rehearsal}
-                alt="I coristi durante una prova attorno al pianoforte"
-                loading="lazy"
-                width={1280}
-                height={960}
-                className="w-full rounded-xl object-cover"
-              />
-              <span
-                className="pointer-events-none absolute -bottom-3 -right-3 -z-10 hidden size-full rounded-xl border-2 border-gold/70 sm:block"
-                aria-hidden="true"
-              />
-            </div>
-            <figcaption className="mt-6 text-xs text-muted-foreground">
-              Le prove settimanali del coro.
-            </figcaption>
-          </figure>
         </div>
       </section>
 
@@ -131,7 +111,7 @@ function HomePage() {
                       <span className="block text-xs uppercase tracking-wider text-ink-foreground/60">
                         Data
                       </span>
-                      Domenica {formatConcertDate(next.date)}
+                      {formatConcertDateWithWeekday(next.date)}
                     </span>
                   </li>
                   {next.time ? (

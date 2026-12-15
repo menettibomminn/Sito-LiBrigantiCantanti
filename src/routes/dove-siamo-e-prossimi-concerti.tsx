@@ -42,7 +42,7 @@ function ProssimiConcertiPage() {
         <SectionHeading
           eyebrow="Prossimi appuntamenti"
           title="Il calendario dei concerti"
-          description="Gli appuntamenti sono aggiornati periodicamente: ingresso libero salvo diversa indicazione."
+          description="Gli appuntamenti sono aggiornati periodicamente: consulta i dettagli di ogni concerto."
         />
         <div className="mt-12">
           <EventList concerts={upcomingConcerts} />

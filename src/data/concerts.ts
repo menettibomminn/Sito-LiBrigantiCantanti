@@ -31,24 +31,23 @@ export type Concert = {
 
 export const upcomingConcerts: Concert[] = [
   {
-    id: "2026-12-13-santa-lucia",
-    date: "2026-12-13",
-    time: "17:00",
-    title: "Concerto di Santa Lucia nel tempo di Avvento",
-    venue: "Chiesa di Castelletto in paese",
-    city: "Valsamoggia (BO)",
-    description:
-      "A seguire momento conviviale per scambiarci gli auguri. Con il patrocinio del Comune di Valsamoggia.",
-    admission: "INGRESSO AD OFFERTA LIBERA",
+    id: "2026-12-19-auguri-natale-zocca",
+    date: "2026-12-19",
+    time: "16:00",
+    title: "Auguri di Natale",
+    venue: "Sala del Consiglio",
+    city: "Zocca",
+    description: "A seguire, momento conviviale per scambiarci gli auguri.",
     details: [
-      { label: "Coro", value: "Li Briganti Cantanti di Savigno e Zocca" },
+      { label: "Evento", value: "Natale a Zocca e dintorni 2026" },
+      { label: "Coro", value: "Li Briganti Cantanti di Zocca e Savigno" },
       { label: "Ensemble", value: "“Far Bottega” di Sasso Marconi" },
       { label: "Direttori", value: "Marco Bacchelli e Simonetta Casagrandi Venturelli" },
       { label: "Tastiera e arpa", value: "Gabriele Giunchi" },
-      { label: "Parrocchie", value: "Sant’Apollinare di Serravalle, San Pietro di Serravalle, SS. Senesio e Teopompo di Zappolino e Santa Maria Assunta di Fagnano" },
+      { label: "A cura di", value: "Comune di Zocca" },
     ],
-    image: "/assets/locandine/concerto-santa-lucia-2026.jpeg",
-    imageAlt: "Locandina del Concerto di Santa Lucia, domenica 13 dicembre 2026 alle ore 17:00, Chiesa di Castelletto in paese",
+    image: "/assets/locandine/concerto-natale-zocca-2026.jpeg",
+    imageAlt: "Locandina del concerto Auguri di Natale, sabato 19 dicembre 2026 alle ore 16:00, Sala del Consiglio di Zocca",
     poster: true,
   },
   {
@@ -79,6 +78,27 @@ export const upcomingConcerts: Concert[] = [
 ];
 
 export const pastConcerts: Concert[] = [
+  {
+    id: "2026-12-13-santa-lucia",
+    date: "2026-12-13",
+    time: "17:00",
+    title: "Concerto di Santa Lucia nel tempo di Avvento",
+    venue: "Chiesa di Castelletto in paese",
+    city: "Valsamoggia (BO)",
+    description:
+      "A seguire momento conviviale per scambiarci gli auguri. Con il patrocinio del Comune di Valsamoggia.",
+    admission: "INGRESSO AD OFFERTA LIBERA",
+    details: [
+      { label: "Coro", value: "Li Briganti Cantanti di Savigno e Zocca" },
+      { label: "Ensemble", value: "“Far Bottega” di Sasso Marconi" },
+      { label: "Direttori", value: "Marco Bacchelli e Simonetta Casagrandi Venturelli" },
+      { label: "Tastiera e arpa", value: "Gabriele Giunchi" },
+      { label: "Parrocchie", value: "Sant’Apollinare di Serravalle, San Pietro di Serravalle, SS. Senesio e Teopompo di Zappolino e Santa Maria Assunta di Fagnano" },
+    ],
+    image: "/assets/locandine/concerto-santa-lucia-2026.jpeg",
+    imageAlt: "Locandina del Concerto di Santa Lucia, domenica 13 dicembre 2026 alle ore 17:00, Chiesa di Castelletto in paese",
+    poster: true,
+  },
   {
     id: "2026-06-14-festa-borgo",
     date: "2026-08-30",
@@ -169,6 +189,16 @@ export function formatConcertDate(iso: string) {
     month: "long",
     year: "numeric",
   });
+}
+
+export function formatConcertDateWithWeekday(iso: string) {
+  const formatted = new Date(`${iso}T00:00:00`).toLocaleDateString("it-IT", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
 export function concertDateParts(iso: string) {
