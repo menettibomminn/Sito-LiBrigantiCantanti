@@ -5,7 +5,6 @@
  */
 
 import concertSquare from "@/assets/concert-square.jpg";
-import church from "@/assets/church.jpg";
 import heroChoir from "@/assets/hero-choir.jpg";
 import group from "@/assets/group.jpg";
 
@@ -94,37 +93,6 @@ export const pastConcerts: Concert[] = [
       'Tradizionale concerto di Sant\'Anna insieme alla corale "SS. Pietro e Paolo" di Anzola dell\'Emilia (Bo). Direttrice: Angela Balboni. Organista: Simone Serra.',
     image: "/assets/chiesa-parrocchiale-zocca.jpg",
     imageAlt: "La facciata in pietra della chiesa parrocchiale di Zocca con il campanile",
-  },
-  {
-    id: "2026-03-22-concerto-quaresima",
-    date: "2026-03-22",
-    title: "Concerto di Quaresima",
-    venue: "Pieve romanica",
-    city: "Appennino bolognese",
-    description: "Programma di musica sacra e di ispirazione religiosa.",
-    image: heroChoir,
-    imageAlt: "Coro in concerto in una pieve",
-  },
-  {
-    id: "2025-12-27-concerto-natale",
-    date: "2025-12-27",
-    title: "Concerto di Natale",
-    venue: "Chiesa di Santa Maria Assunta",
-    city: "Savigno (BO)",
-    description: "Canti natalizi della tradizione italiana ed europea.",
-    image: church,
-    imageAlt: "Chiesa addobbata per il concerto di Natale",
-  },
-  {
-    id: "2025-09-20-incontro-cori",
-    date: "2025-09-20",
-    title: "Incontro fra cori dell'Appennino",
-    venue: "Teatro parrocchiale",
-    city: "Appennino modenese",
-    description: "Serata condivisa con altre realtà corali del territorio.",
-    guests: ["Coro ospite — da definire"],
-    image: group,
-    imageAlt: "Coristi insieme dopo il concerto",
   },
   {
     id: "2025-07-05-sera-destate",

@@ -46,3 +46,13 @@ describe("Concerto di Santa Lucia spostato nell'archivio", () => {
     expect(santaLucia?.admission).toBe("INGRESSO AD OFFERTA LIBERA");
   });
 });
+
+describe("Schede rimosse dall'archivio", () => {
+  test.each([
+    "2026-03-22-concerto-quaresima",
+    "2025-12-27-concerto-natale",
+    "2025-09-20-incontro-cori",
+  ])("non contiene più %s", (id) => {
+    expect(pastConcerts.some((concert) => concert.id === id)).toBe(false);
+  });
+});
