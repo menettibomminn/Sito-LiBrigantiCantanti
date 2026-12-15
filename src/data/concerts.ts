@@ -4,10 +4,6 @@
  * `upcomingConcerts` è quello messo in evidenza in home page.
  */
 
-import concertSquare from "@/assets/concert-square.jpg";
-import heroChoir from "@/assets/hero-choir.jpg";
-import group from "@/assets/group.jpg";
-
 export type Concert = {
   id: string;
   /** formato ISO: YYYY-MM-DD */
@@ -93,36 +89,6 @@ export const pastConcerts: Concert[] = [
       'Tradizionale concerto di Sant\'Anna insieme alla corale "SS. Pietro e Paolo" di Anzola dell\'Emilia (Bo). Direttrice: Angela Balboni. Organista: Simone Serra.',
     image: "/assets/chiesa-parrocchiale-zocca.jpg",
     imageAlt: "La facciata in pietra della chiesa parrocchiale di Zocca con il campanile",
-  },
-  {
-    id: "2025-07-05-sera-destate",
-    date: "2025-07-05",
-    title: "Una sera d'estate",
-    venue: "Corte di un antico borgo",
-    city: "Appennino bolognese",
-    description: "Concerto estivo all'aperto con repertorio popolare e d'autore.",
-    image: concertSquare,
-    imageAlt: "Concerto estivo all'aperto",
-  },
-  {
-    id: "2025-05-18-canti-alpini",
-    date: "2025-05-18",
-    title: "Serata di canti alpini",
-    venue: "Sala civica",
-    city: "Zocca (MO)",
-    description: "Programma interamente dedicato al canto alpino e di montagna.",
-    image: group,
-    imageAlt: "Coro durante una serata di canti alpini",
-  },
-  {
-    id: "2024-12-22-natale-in-pieve",
-    date: "2024-12-22",
-    title: "Natale in pieve",
-    venue: "Pieve romanica",
-    city: "Appennino bolognese",
-    description: "Concerto natalizio con letture e canti della tradizione.",
-    image: heroChoir,
-    imageAlt: "Concerto di Natale in una pieve",
   },
 ];
 

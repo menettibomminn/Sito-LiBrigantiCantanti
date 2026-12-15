@@ -1,10 +1,5 @@
 /// <reference types="bun" />
-import { describe, expect, mock, test } from "bun:test";
-
-mock.module("@/assets/concert-square.jpg", () => ({ default: "/concert-square.jpg" }));
-mock.module("@/assets/church.jpg", () => ({ default: "/church.jpg" }));
-mock.module("@/assets/hero-choir.jpg", () => ({ default: "/hero-choir.jpg" }));
-mock.module("@/assets/group.jpg", () => ({ default: "/group.jpg" }));
+import { describe, expect, test } from "bun:test";
 
 const { formatConcertDateWithWeekday, pastConcerts, upcomingConcerts } = await import("./concerts");
 
@@ -52,6 +47,9 @@ describe("Schede rimosse dall'archivio", () => {
     "2026-03-22-concerto-quaresima",
     "2025-12-27-concerto-natale",
     "2025-09-20-incontro-cori",
+    "2025-07-05-sera-destate",
+    "2025-05-18-canti-alpini",
+    "2024-12-22-natale-in-pieve",
   ])("non contiene più %s", (id) => {
     expect(pastConcerts.some((concert) => concert.id === id)).toBe(false);
   });
