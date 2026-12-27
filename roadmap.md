@@ -6,3 +6,4 @@
 - [x] Aggiornare il calendario con locandina intera e dettagli a sinistra, rimuovere gli appuntamenti segnaposto e verificare la pagina.
 - [x] Aggiungere i concerti del 3 e 6 gennaio 2027 con locandine intere e informazioni fedeli.
 - [x] Mettere in evidenza in home Voci in Armonia e verificare home e calendario.
+- [x] Escludere automaticamente i concerti passati, ordinare i prossimi per data e verificare home e calendario.

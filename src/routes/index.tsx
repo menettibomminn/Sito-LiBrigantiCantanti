@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { EventCard } from "@/components/EventCard";
 import { NewsCard } from "@/components/NewsCard";
 import { CtaSection } from "@/components/CtaSection";
-import { formatConcertDateWithWeekday, pastConcerts, upcomingConcerts } from "@/data/concerts";
+import { formatConcertDateWithWeekday, getUpcomingConcerts, pastConcerts } from "@/data/concerts";
 import { photos } from "@/data/gallery";
 import { news } from "@/data/news";
 import { site } from "@/data/site";
@@ -28,7 +28,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const next = upcomingConcerts.find((concert) => concert.featured) ?? upcomingConcerts[0];
+  const upcoming = getUpcomingConcerts();
+  const next = upcoming.find((concert) => concert.featured) ?? upcoming[0];
   const latest = pastConcerts.slice(0, 2);
   const preview = photos.slice(0, 6);
 

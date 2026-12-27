@@ -6,7 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { EventList } from "@/components/EventCard";
 import { CtaSection } from "@/components/CtaSection";
-import { upcomingConcerts } from "@/data/concerts";
+import { getUpcomingConcerts } from "@/data/concerts";
 import { site } from "@/data/site";
 
 const description =
@@ -29,6 +29,8 @@ export const Route = createFileRoute("/dove-siamo-e-prossimi-concerti")({
 });
 
 function ProssimiConcertiPage() {
+  const concerts = getUpcomingConcerts();
+
   return (
     <>
       <PageHero
@@ -47,7 +49,7 @@ function ProssimiConcertiPage() {
           description="Gli appuntamenti sono aggiornati periodicamente: consulta i dettagli di ogni concerto."
         />
         <div className="mt-12">
-          <EventList concerts={upcomingConcerts} />
+          <EventList concerts={concerts} />
         </div>
       </section>
 

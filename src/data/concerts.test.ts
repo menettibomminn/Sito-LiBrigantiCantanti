@@ -1,22 +1,34 @@
 /// <reference types="bun" />
 import { describe, expect, test } from "bun:test";
 
-const { formatConcertDateWithWeekday, pastConcerts, upcomingConcerts } = await import("./concerts");
+const { formatConcertDateWithWeekday, getUpcomingConcerts, pastConcerts } = await import("./concerts");
 
-const zocca = upcomingConcerts.find((concert) => concert.id === "2026-12-19-auguri-natale-zocca");
-const voci = upcomingConcerts.find((concert) => concert.id === "2027-01-03-voci-in-armonia-castelfranco");
-const epifania = upcomingConcerts.find((concert) => concert.id === "2027-01-06-concerto-epifania-savigno");
+const allScheduledConcerts = getUpcomingConcerts(new Date("2026-01-01T12:00:00"));
+
+const zocca = allScheduledConcerts.find((concert) => concert.id === "2026-12-19-auguri-natale-zocca");
+const voci = allScheduledConcerts.find((concert) => concert.id === "2027-01-03-voci-in-armonia-castelfranco");
+const epifania = allScheduledConcerts.find((concert) => concert.id === "2027-01-06-concerto-epifania-savigno");
 const santaLucia = pastConcerts.find((concert) => concert.id === "2026-12-13-santa-lucia");
 
-describe("Concerto Auguri di Natale dalla locandina", () => {
-  test("il calendario contiene i concerti confermati in ordine di data", () => {
-    expect(upcomingConcerts.map((concert) => concert.id)).toEqual([
-      "2026-12-19-auguri-natale-zocca",
+describe("Calendario dei prossimi concerti", () => {
+  test("elimina i concerti già passati e ordina gli altri dal più vicino al più lontano", () => {
+    const visible = getUpcomingConcerts(new Date("2026-12-27T12:00:00"), [...allScheduledConcerts].reverse());
+    expect(visible.map((concert) => concert.id)).toEqual([
       "2027-01-03-voci-in-armonia-castelfranco",
       "2027-01-06-concerto-epifania-savigno",
     ]);
   });
 
+  test("mantiene il concerto nel giorno in cui si tiene", () => {
+    const visible = getUpcomingConcerts(new Date("2027-01-03T23:00:00"));
+    expect(visible.map((concert) => concert.id)).toEqual([
+      "2027-01-03-voci-in-armonia-castelfranco",
+      "2027-01-06-concerto-epifania-savigno",
+    ]);
+  });
+});
+
+describe("Concerto Auguri di Natale dalla locandina", () => {
   test("si tiene sabato 19 dicembre 2026", () => {
     expect(zocca?.date).toBe("2026-12-19");
     expect(formatConcertDateWithWeekday(zocca?.date ?? "")).toBe("Sabato 19 dicembre 2026");
@@ -38,7 +50,7 @@ describe("Concerto Auguri di Natale dalla locandina", () => {
 
 describe("Concerti di gennaio 2027 dalle locandine", () => {
   test("Voci in Armonia è il concerto messo in evidenza in home", () => {
-    expect(upcomingConcerts.filter((concert) => concert.featured).map((concert) => concert.id)).toEqual([
+    expect(allScheduledConcerts.filter((concert) => concert.featured).map((concert) => concert.id)).toEqual([
       "2027-01-03-voci-in-armonia-castelfranco",
     ]);
   });
@@ -76,7 +88,7 @@ describe("Concerti di gennaio 2027 dalle locandine", () => {
 describe("Concerto di Santa Lucia spostato nell'archivio", () => {
   test("si è tenuto domenica 13 dicembre 2026", () => {
     expect(santaLucia?.date).toBe("2026-12-13");
-    expect(upcomingConcerts.some((concert) => concert.id === "2026-12-13-santa-lucia")).toBe(false);
+    expect(allScheduledConcerts.some((concert) => concert.id === "2026-12-13-santa-lucia")).toBe(false);
   });
 
   test("conserva orario e ingresso della locandina", () => {

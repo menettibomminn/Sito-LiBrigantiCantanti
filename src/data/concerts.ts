@@ -26,7 +26,8 @@ export type Concert = {
   details?: { label: string; value: string }[];
 };
 
-export const upcomingConcerts: Concert[] = [
+/** Appuntamenti programmati, dai quali vengono ricavati i prossimi concerti. */
+const scheduledConcerts: Concert[] = [
   {
     id: "2026-12-19-auguri-natale-zocca",
     date: "2026-12-19",
@@ -135,6 +136,24 @@ export const pastConcerts: Concert[] = [
     imageAlt: "La facciata in pietra della chiesa parrocchiale di Zocca con il campanile",
   },
 ];
+
+function localDateForComparison(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Prossimi concerti: esclude le date già passate e ordina dal più vicino
+ * al più lontano. Il concerto del giorno corrente resta visibile.
+ */
+export function getUpcomingConcerts(now = new Date(), concerts: Concert[] = scheduledConcerts) {
+  const today = localDateForComparison(now);
+  return concerts
+    .filter((concert) => concert.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""));
+}
 
 export function formatConcertDate(iso: string) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("it-IT", {
