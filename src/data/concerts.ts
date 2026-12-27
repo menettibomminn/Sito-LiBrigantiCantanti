@@ -1,7 +1,7 @@
 /**
  * Concerti: prossimi e passati.
- * MODIFICA QUI per aggiornare il calendario. Il primo elemento di
- * `upcomingConcerts` è quello messo in evidenza in home page.
+ * MODIFICA QUI per aggiornare il calendario.
+ * Il concerto con `featured: true` è quello messo in evidenza in home page.
  */
 
 export type Concert = {
@@ -20,6 +20,8 @@ export type Concert = {
   imageAlt?: string;
   /** Locandina da mostrare interamente, senza ritaglio. */
   poster?: boolean;
+  /** Concerto da mettere in evidenza nella home page. */
+  featured?: boolean;
   admission?: string;
   details?: { label: string; value: string }[];
 };
@@ -43,6 +45,48 @@ export const upcomingConcerts: Concert[] = [
     ],
     image: "/assets/locandine/concerto-natale-zocca-2026.jpeg",
     imageAlt: "Locandina del concerto Auguri di Natale, sabato 19 dicembre 2026 alle ore 16:00, Sala del Consiglio di Zocca",
+    poster: true,
+  },
+  {
+    id: "2027-01-03-voci-in-armonia-castelfranco",
+    date: "2027-01-03",
+    time: "16:30",
+    title: "Voci in Armonia",
+    venue: "Chiesa di Santa Maria Assunta",
+    city: "Castelfranco Emilia",
+    description: "Concerto Auguri 2027 con il Gruppo vocale Tavolata Armonica di Modena.",
+    details: [
+      { label: "Coro", value: "Li Briganti Cantanti di Savigno e Zocca" },
+      { label: "Direttori", value: "Marco Bacchelli e Simonetta Casagrandi Venturelli" },
+      { label: "Organo e arpa", value: "Gabriele Giunchi" },
+      { label: "Gruppo vocale", value: "Tavolata Armonica di Modena" },
+      { label: "Gruppo vocale diretto da", value: "Maria Concetta Mammi" },
+      { label: "Informazioni", value: "Pro Loco Castelfranco Emilia — Piazza Garibaldi 14 — Tel. 334 394 1284" },
+      { label: "Contatti", value: "prolococastelfrancoemilia@gmail.com — www.prolococastelfrancoemilia.it" },
+    ],
+    image: "/assets/locandine/concerto-voci-in-armonia-castelfranco-2027.jpeg",
+    imageAlt: "Locandina del concerto Voci in Armonia, domenica 3 gennaio 2027 alle ore 16:30, Chiesa di Santa Maria Assunta a Castelfranco Emilia",
+    poster: true,
+    featured: true,
+  },
+  {
+    id: "2027-01-06-concerto-epifania-savigno",
+    date: "2027-01-06",
+    time: "17:00",
+    title: "Concerto dell'Epifania",
+    venue: "Chiesa di S. Matteo",
+    city: "Savigno",
+    description: "Con la partecipazione del Coro polifonico “Il Flauto Magico” di Formigine (MO).",
+    details: [
+      { label: "Coro", value: "Li Briganti Cantanti di Savigno e Zocca" },
+      { label: "Direttori", value: "Marco Bacchelli e Simonetta Casagrandi Venturelli" },
+      { label: "Organo e arpa", value: "Gabriele Giunchi" },
+      { label: "Coro ospite", value: "Coro polifonico “Il Flauto Magico” di Formigine (MO)" },
+      { label: "Coro ospite diretto da", value: "Linda Fontana" },
+      { label: "Parrocchia", value: "Collegiata di Savigno" },
+    ],
+    image: "/assets/locandine/concerto-epifania-savigno-2027.jpeg",
+    imageAlt: "Locandina del Concerto dell'Epifania, mercoledì 6 gennaio 2027 alle ore 17:00, Chiesa di S. Matteo a Savigno",
     poster: true,
   },
 ];
